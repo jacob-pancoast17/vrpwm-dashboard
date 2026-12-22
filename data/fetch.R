@@ -2,7 +2,11 @@ library(readr)
 library(sf)
 library(tidyverse)
 
-dir.create("data")
+if (!dir.exists("data")) {
+  dir.create("data") 
+}
+
+print(getwd())
 
 geography <- st_read("https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Boundary_BNDHASH_poly_counties_SP_v1/FeatureServer/0/query?outFields=*&where=1%3D1&f=geojson", quiet = TRUE) |>
     st_transform(4326)  
@@ -10,7 +14,7 @@ geography <- st_read("https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/
 rsv <- read_csv("https://data.cdc.gov/resource/45cq-cw4i.csv?$where=state_territory='vt'&$limit=500000") |>
     filter(state_territory == 'vt') |>
     select(site, 
-        counties_served, 
+        counties_served,        
         sample_collect_date,
         pcr_target_avg_conc, 
         lod_sewage, 
